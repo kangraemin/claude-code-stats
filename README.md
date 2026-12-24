@@ -25,16 +25,16 @@ A script that reads the logs Claude Code keeps on your computer and turns them i
 
 | Logged usage | |
 |---|---:|
-| Period | 2026-09-30 to 2026-12-23 |
-| Active days | 79 |
-| Tokens, including cache reads | 85.7 billion |
-| Log lines with model usage | 581,114 |
-| Estimated cost | $46,162 |
-| Busiest day by estimated cost | 2026-12-16 |
+| Period | 2026-09-30 to 2026-12-24 |
+| Active days | 80 |
+| Tokens, including cache reads | 75.7 billion |
+| Log lines with model usage | 491,666 |
+| Estimated cost | $40,048 |
+| Busiest day by estimated cost | 2026-12-22 |
 
 > **Read the dollar figure with care.** 100% of the tokens belong to models that are not in the price table, so they are counted at a default rate ($3 input / $15 output per million tokens), not at their list price.
 
-**Last update**: 2026-12-24 06:03 (local time of the machine that ran it)
+**Last update**: 2026-12-25 06:02 (local time of the machine that ran it)
 
 <!-- CLAUDE_STATS_END -->
 

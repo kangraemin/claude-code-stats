@@ -310,21 +310,21 @@
   <text x="647" y="14" font-family="-apple-system,sans-serif" font-size="9" fill="#8b949e">Oct</text>
   <rect x="662" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-11: $15</title></rect>
   <rect x="662" y="37" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-12: $64</title></rect>
-  <rect x="662" y="52" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-13: $241</title></rect>
+  <rect x="662" y="52" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-13: $241</title></rect>
   <rect x="662" y="67" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-14: $60</title></rect>
   <rect x="662" y="82" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-15: $70</title></rect>
   <rect x="662" y="97" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-16: $144</title></rect>
   <rect x="662" y="112" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-17: $137</title></rect>
   <rect x="677" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-18: $278</title></rect>
-  <rect x="677" y="37" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-19: $740</title></rect>
+  <rect x="677" y="37" width="12" height="12" rx="2" fill="#26a641"><title>2026-10-19: $740</title></rect>
   <rect x="677" y="52" width="12" height="12" rx="2" fill="#26a641"><title>2026-10-20: $1,198</title></rect>
   <rect x="677" y="67" width="12" height="12" rx="2" fill="#26a641"><title>2026-10-21: $1,227</title></rect>
   <rect x="677" y="82" width="12" height="12" rx="2" fill="#26a641"><title>2026-10-22: $1,333</title></rect>
   <rect x="677" y="97" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-23: $691</title></rect>
   <rect x="677" y="112" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-24: $285</title></rect>
-  <rect x="692" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-25: $265</title></rect>
+  <rect x="692" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-25: $265</title></rect>
   <rect x="692" y="37" width="12" height="12" rx="2" fill="#161b22"><title>2026-10-26</title></rect>
-  <rect x="692" y="52" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-27: $263</title></rect>
+  <rect x="692" y="52" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-27: $263</title></rect>
   <rect x="692" y="67" width="12" height="12" rx="2" fill="#006d32"><title>2026-10-28: $416</title></rect>
   <rect x="692" y="82" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-29: $135</title></rect>
   <rect x="692" y="97" width="12" height="12" rx="2" fill="#0e4429"><title>2026-10-30: $131</title></rect>
@@ -332,7 +332,7 @@
   <rect x="707" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-01: $68</title></rect>
   <rect x="707" y="37" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-02: $59</title></rect>
   <rect x="707" y="52" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-03: $95</title></rect>
-  <rect x="707" y="67" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-04: $267</title></rect>
+  <rect x="707" y="67" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-04: $267</title></rect>
   <rect x="707" y="82" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-05: $158</title></rect>
   <rect x="707" y="97" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-06: $424</title></rect>
   <rect x="707" y="112" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-07: $179</title></rect>
@@ -343,7 +343,7 @@
   <rect x="722" y="67" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-11: $100</title></rect>
   <rect x="722" y="82" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-12: $101</title></rect>
   <rect x="722" y="97" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-13: $144</title></rect>
-  <rect x="722" y="112" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-14: $269</title></rect>
+  <rect x="722" y="112" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-14: $269</title></rect>
   <rect x="737" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-15: $296</title></rect>
   <rect x="737" y="37" width="12" height="12" rx="2" fill="#161b22"><title>2026-11-16</title></rect>
   <rect x="737" y="52" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-17: $53</title></rect>
@@ -354,35 +354,36 @@
   <rect x="752" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-22: $13</title></rect>
   <rect x="752" y="37" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-23: $0</title></rect>
   <rect x="752" y="52" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-24: $432</title></rect>
-  <rect x="752" y="67" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-25: $743</title></rect>
+  <rect x="752" y="67" width="12" height="12" rx="2" fill="#26a641"><title>2026-11-25: $743</title></rect>
   <rect x="752" y="82" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-26: $376</title></rect>
   <rect x="752" y="97" width="12" height="12" rx="2" fill="#26a641"><title>2026-11-27: $873</title></rect>
   <rect x="752" y="112" width="12" height="12" rx="2" fill="#26a641"><title>2026-11-28: $1,277</title></rect>
-  <rect x="767" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-11-29: $254</title></rect>
+  <rect x="767" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-11-29: $254</title></rect>
   <rect x="767" y="37" width="12" height="12" rx="2" fill="#161b22"><title>2026-11-30</title></rect>
   <rect x="767" y="52" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-01: $943</title></rect>
   <rect x="767" y="67" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-02: $642</title></rect>
-  <rect x="767" y="82" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-03: $740</title></rect>
-  <rect x="767" y="97" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-04: $1,383</title></rect>
-  <rect x="767" y="112" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-05: $1,436</title></rect>
-  <rect x="782" y="22" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-06: $2,258</title></rect>
-  <rect x="782" y="37" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-07: $713</title></rect>
-  <rect x="782" y="52" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-08: $1,657</title></rect>
-  <rect x="782" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-09: $2,546</title></rect>
-  <rect x="782" y="82" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-10: $1,717</title></rect>
-  <rect x="782" y="97" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-11: $2,487</title></rect>
-  <rect x="782" y="112" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-12: $1,277</title></rect>
+  <rect x="767" y="82" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-03: $466</title></rect>
+  <rect x="767" y="97" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-04: $429</title></rect>
+  <rect x="767" y="112" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-05: $870</title></rect>
+  <rect x="782" y="22" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-06: $935</title></rect>
+  <rect x="782" y="37" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-07: $335</title></rect>
+  <rect x="782" y="52" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-08: $982</title></rect>
+  <rect x="782" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-09: $1,934</title></rect>
+  <rect x="782" y="82" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-10: $1,333</title></rect>
+  <rect x="782" y="97" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-11: $1,646</title></rect>
+  <rect x="782" y="112" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-12: $907</title></rect>
   <text x="782" y="14" font-family="-apple-system,sans-serif" font-size="9" fill="#8b949e">Dec</text>
-  <rect x="797" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-13: $398</title></rect>
+  <rect x="797" y="22" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-13: $339</title></rect>
   <rect x="797" y="37" width="12" height="12" rx="2" fill="#161b22"><title>2026-12-14</title></rect>
-  <rect x="797" y="52" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-15: $360</title></rect>
-  <rect x="797" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-16: $2,765</title></rect>
+  <rect x="797" y="52" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-15: $288</title></rect>
+  <rect x="797" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-16: $1,440</title></rect>
   <rect x="797" y="82" width="12" height="12" rx="2" fill="#26a641"><title>2026-12-17: $1,304</title></rect>
   <rect x="797" y="97" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-18: $385</title></rect>
   <rect x="797" y="112" width="12" height="12" rx="2" fill="#006d32"><title>2026-12-19: $451</title></rect>
   <rect x="812" y="22" width="12" height="12" rx="2" fill="#0e4429"><title>2026-12-20: $120</title></rect>
   <rect x="812" y="37" width="12" height="12" rx="2" fill="#0e4429"><title>2026-12-21: $147</title></rect>
   <rect x="812" y="52" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-22: $2,361</title></rect>
-  <rect x="812" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-23: $2,110</title></rect>
-  <rect x="812" y="82" width="12" height="12" rx="2" fill="#161b22"><title>2026-12-24</title></rect>
+  <rect x="812" y="67" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-23: $2,147</title></rect>
+  <rect x="812" y="82" width="12" height="12" rx="2" fill="#39d353"><title>2026-12-24: $1,684</title></rect>
+  <rect x="812" y="97" width="12" height="12" rx="2" fill="#161b22"><title>2026-12-25</title></rect>
 </svg>
