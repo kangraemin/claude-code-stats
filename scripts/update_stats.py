@@ -390,7 +390,7 @@ def write_outputs(daily, by_model, summary, base_dir):
         s_marker = "<!-- CLAUDE_STATS_START -->"
         e_marker = "<!-- CLAUDE_STATS_END -->"
         if s_marker in content and e_marker in content:
-            block = build_stats_block(summary)
+            block = build_stats_block(summary, by_model)
             new_content = (
                 content.split(s_marker)[0]
                 + s_marker + "\n" + block + "\n" + e_marker
@@ -399,20 +399,53 @@ def write_outputs(daily, by_model, summary, base_dir):
             readme.write_text(new_content)
 
 
-def build_stats_block(summary):
+def fallback_share(by_model):
+    """가격표(PRICING)에 없어 기본 단가로 계산된 토큰 비율과 모델 이름."""
+    used = {m: v["tokens"] for m, v in by_model.items() if v["tokens"] > 0}
+    missing = {m: t for m, t in used.items() if not any(k in m.lower() for k in PRICING)}
+    total = sum(used.values())
+    return (sum(missing.values()) / total if total else 0.0), sorted(missing)
+
+
+def picture(name, alt, width):
+    """GitHub 테마에 맞는 카드를 고르는 <picture>. README와 같은 레포라 상대 경로를 쓴다."""
+    return (
+        "<picture>\n"
+        f'  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-v3-dark.svg">\n'
+        f'  <img src="assets/{name}-v3-light.svg" alt="{alt}" width="{width}">\n'
+        "</picture>"
+    )
+
+
+def build_stats_block(summary, by_model):
     if not summary: return "_No data yet_"
-    base = "https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets"
+    synthetic = by_model.get("<synthetic>", {}).get("msgs", 0)
+    share, missing = fallback_share(by_model)
+    pictures = "\n\n".join([
+        picture("stats-card", "Card with total estimated cost, tokens and a daily sparkline", 540),
+        picture("heatmap", "Calendar heatmap of Claude Code activity by day", 843),
+        picture("daily-cost", "Line chart of estimated cost per day", 720),
+    ])
+    note = ""
+    if missing:
+        note = (
+            f"\n> **Read the dollar figure with care.** {share:.0%} of the tokens belong to models that are not in the "
+            "price table, so they are counted at a default rate ($3 input / $15 output per million tokens), "
+            "not at their list price.\n"
+        )
     return f"""
-<img src="{base}/stats-card-v3-dark.svg#gh-dark-mode-only" alt="Claude Code Stats" width="540">
-<img src="{base}/stats-card-v3-light.svg#gh-light-mode-only" alt="Claude Code Stats" width="540">
+{pictures}
 
-<img src="{base}/heatmap-v3-dark.svg#gh-dark-mode-only" alt="Activity Heatmap" width="843">
-<img src="{base}/heatmap-v3-light.svg#gh-light-mode-only" alt="Activity Heatmap" width="843">
-
-<img src="{base}/daily-cost-v3-dark.svg#gh-dark-mode-only" alt="Daily Cost Trend" width="720">
-<img src="{base}/daily-cost-v3-light.svg#gh-light-mode-only" alt="Daily Cost Trend" width="720">
-
-**Last update**: {datetime.now().strftime("%Y-%m-%d %H:%M KST")}
+| Logged usage | |
+|---|---:|
+| Period | {summary['first_day']} to {summary['last_day']} |
+| Active days | {summary['total_days']:,} |
+| Tokens, including cache reads | {summary['total_tokens'] / 1e9:,.1f} billion |
+| Log lines with model usage | {summary['total_msgs'] - synthetic:,} |
+| Estimated cost | ${summary['total_cost']:,.0f} |
+| Busiest day by estimated cost | {summary['heaviest_day']} |
+{note}
+**Last update**: {datetime.now().strftime("%Y-%m-%d %H:%M")} (local time of the machine that ran it)
 """
 
 

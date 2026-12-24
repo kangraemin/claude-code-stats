@@ -1,51 +1,94 @@
-# 🤖 Claude Code Stats — kangraemin
+# Claude Code Stats
 
-Daily auto-generated stats from local `~/.claude/projects/` logs.
+A script that reads the logs Claude Code keeps on your computer and turns them into SVG cards and a small web dashboard. This copy shows one developer's own usage.
 
-**🌐 [📊 인터랙티브 대시보드 보기 →](https://kangraemin.github.io/claude-code-stats/)**
+**[Open the interactive dashboard](https://kangraemin.github.io/claude-code-stats/)**
 
-(hover/zoom/필터 가능 · Chart.js 기반 · 매일 06:00 KST 갱신)
+> **한국어 요약:** Claude Code가 컴퓨터에 남기는 기록을 읽어 사용량 카드(SVG)와 웹 대시보드를 만드는 스크립트예요. 파이썬 기본 기능만 써서 따로 설치할 것이 없어요. 비용은 실제 청구액이 아니라 추정치예요.
 
 <!-- CLAUDE_STATS_START -->
 
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/stats-card-v3-dark.svg#gh-dark-mode-only" alt="Claude Code Stats" width="540">
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/stats-card-v3-light.svg#gh-light-mode-only" alt="Claude Code Stats" width="540">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-card-v3-dark.svg">
+  <img src="assets/stats-card-v3-light.svg" alt="Card with total estimated cost, tokens and a daily sparkline" width="540">
+</picture>
 
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/heatmap-v3-dark.svg#gh-dark-mode-only" alt="Activity Heatmap" width="843">
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/heatmap-v3-light.svg#gh-light-mode-only" alt="Activity Heatmap" width="843">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-v3-dark.svg">
+  <img src="assets/heatmap-v3-light.svg" alt="Calendar heatmap of Claude Code activity by day" width="843">
+</picture>
 
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/daily-cost-v3-dark.svg#gh-dark-mode-only" alt="Daily Cost Trend" width="720">
-<img src="https://raw.githubusercontent.com/kangraemin/claude-code-stats/main/assets/daily-cost-v3-light.svg#gh-light-mode-only" alt="Daily Cost Trend" width="720">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/daily-cost-v3-dark.svg">
+  <img src="assets/daily-cost-v3-light.svg" alt="Line chart of estimated cost per day" width="720">
+</picture>
 
-**Last update**: 2026-12-24 06:03 KST
+| Logged usage | |
+|---|---:|
+| Period | 2026-09-30 to 2026-12-23 |
+| Active days | 79 |
+| Tokens, including cache reads | 85.7 billion |
+| Log lines with model usage | 581,114 |
+| Estimated cost | $46,162 |
+| Busiest day by estimated cost | 2026-12-16 |
+
+> **Read the dollar figure with care.** 100% of the tokens belong to models that are not in the price table, so they are counted at a default rate ($3 input / $15 output per million tokens), not at their list price.
+
+**Last update**: 2026-12-24 06:03 (local time of the machine that ran it)
 
 <!-- CLAUDE_STATS_END -->
 
----
+## What you get
+
+- **Three cards, each in a dark and a light version:** a summary, a year-long activity heatmap and a daily cost line.
+- **A dashboard** ([index.html](index.html)) with daily cost, activity, model share and monthly totals. Hover for exact values.
+- **The raw numbers** in [data/stats.json](data/stats.json), by day and by model, for your own charts.
 
 ## How it works
 
-매일 cron이 로컬 `~/.claude/projects/*.jsonl` 파싱 → SVG 카드 생성 → 이 repo에 commit + push.
+```mermaid
+flowchart LR
+  L["Claude Code logs<br/>~/.claude/projects"] --> P[scripts/update_stats.py]
+  P --> V[6 SVG cards]
+  P --> J[data/stats.json]
+  P --> R[Stats block in this README]
+  J --> W[index.html dashboard]
+```
 
-### 자기 사용량도 추적하고 싶다면 (fork 가이드)
+- **No dependencies.** [update_stats.py](scripts/update_stats.py) uses only the Python standard library and draws the SVGs by hand.
+- **Cache-aware cost.** Cache writes are counted at 1.25 times the input price and cache reads at 0.1 times. This matters because the token total includes cache reads.
+- **Safe README updates.** The script replaces only the text between two marker comments, so everything you write outside them survives.
+- **Only totals are published.** The output holds dates, model names, token counts and costs. Prompts and file names are not written.
 
-1. 이 repo를 fork 또는 clone
-2. `scripts/update_stats.py` 실행 — `~/.claude/projects/`에서 자동으로 본인 데이터 파싱
-3. crontab 등록 (예: 매일 02:00 KST)
+## Use it for your own stats
+
+1. Fork this repository and clone your fork.
+2. Run the script. It reads `~/.claude/projects/` on the current computer.
+
    ```bash
-   0 2 * * * cd /path/to/claude-code-stats && python3 scripts/update_stats.py && git add -A && git commit -m "chore: daily update" && git push
+   python3 scripts/update_stats.py
    ```
-4. 본인 GitHub 프로필 README에 임베드:
+
+3. Commit and push the result. The script does not do that for you. A daily cron entry could look like this:
+
+   ```bash
+   0 6 * * * cd /path/to/claude-code-stats && python3 scripts/update_stats.py && git add -A && git commit -m "chore: daily stats update" && git push
+   ```
+
+4. To show a card on your profile, use one of the files in `assets/`:
+
    ```markdown
-   ![Claude Code Usage](https://raw.githubusercontent.com/USERNAME/claude-code-stats/main/assets/stats-card.svg)
+   ![Claude Code usage](https://raw.githubusercontent.com/USERNAME/claude-code-stats/main/assets/stats-card-v3-dark.svg)
    ```
 
-### 주의
+5. For the dashboard, turn on GitHub Pages for the repository root.
 
-- 누적 비용은 **Anthropic 정가 기준 추정**. Pro/Max 구독 정액과 다름.
-- `~/.claude/projects/`는 **현재 컴퓨터의 로컬 파일**. 여러 노트북 합산은 별도 동기화 필요.
-- 가격표는 `scripts/update_stats.py`의 `PRICING` 딕셔너리에서 수정.
+## Limits
 
-## License
-
-MIT
+- **Cost is an estimate, not a bill.** Models missing from the `PRICING` table in the script fall back to $3 input and $15 output per million tokens. Add your models, with prices from the [official list](https://platform.claude.com/docs/en/about-claude/pricing), for a closer figure. The table's Opus 4.5 to 4.7 entries ($15 and $75) are also above the current list price ($5 and $25). The card's label "정가 기준 추정" (estimated at list price) is therefore not accurate for this data.
+- **Cache reads may be overpriced.** The 0.1 rate is fixed for every model, but some newer models charge less, such as 0.05 for Opus 5.5.
+- **Counts can run high.** Log lines are not merged by message, so one reply stored on several lines is counted several times. The card and dashboard also count placeholder lines that used no tokens; the table above leaves those out.
+- **The rank on the card is decorative.** "Top 1%" means the estimate passed a fixed monthly amount in the code. It is not a comparison with other users.
+- **The won amount uses a fixed rate** of 1,400 per dollar.
+- **One computer only.** Logs from other machines are not included, and logs deleted locally drop out of the next run.
+- Card and dashboard labels are partly in Korean.
