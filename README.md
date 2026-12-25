@@ -25,16 +25,14 @@ A script that reads the logs Claude Code keeps on your computer and turns them i
 
 | Logged usage | |
 |---|---:|
-| Period | 2026-09-30 to 2026-12-24 |
-| Active days | 80 |
-| Tokens, including cache reads | 75.7 billion |
-| Log lines with model usage | 491,666 |
-| Estimated cost | $40,048 |
+| Period | 2026-09-30 to 2026-12-25 |
+| Active days | 79 |
+| Tokens, including cache reads | 35.3 billion |
+| Model responses | 229,585 |
+| Estimated cost | $19,215 |
 | Busiest day by estimated cost | 2026-12-22 |
 
-> **Read the dollar figure with care.** 100% of the tokens belong to models that are not in the price table, so they are counted at a default rate ($3 input / $15 output per million tokens), not at their list price.
-
-**Last update**: 2026-12-25 06:02 (local time of the machine that ran it)
+**Last update**: 2026-12-25 11:41 (local time of the machine that ran it)
 
 <!-- CLAUDE_STATS_END -->
 
@@ -56,7 +54,7 @@ flowchart LR
 ```
 
 - **No dependencies.** [update_stats.py](scripts/update_stats.py) uses only the Python standard library and draws the SVGs by hand.
-- **Cache-aware cost.** Cache writes are counted at 1.25 times the input price and cache reads at 0.1 times. This matters because the token total includes cache reads.
+- **Cache-aware cost.** Each model has its own cache write and cache read rates, and a reply saved on several log lines is counted once. This matters because the token total includes cache reads.
 - **Safe README updates.** The script replaces only the text between two marker comments, so everything you write outside them survives.
 - **Only totals are published.** The output holds dates, model names, token counts and costs. Prompts and file names are not written.
 
@@ -85,10 +83,8 @@ flowchart LR
 
 ## Limits
 
-- **Cost is an estimate, not a bill.** Models missing from the `PRICING` table in the script fall back to $3 input and $15 output per million tokens. Add your models, with prices from the [official list](https://platform.claude.com/docs/en/about-claude/pricing), for a closer figure. The table's Opus 4.5 to 4.7 entries ($15 and $75) are also above the current list price ($5 and $25). The card's label "정가 기준 추정" (estimated at list price) is therefore not accurate for this data.
-- **Cache reads may be overpriced.** The 0.1 rate is fixed for every model, but some newer models charge less, such as 0.05 for Opus 5.5.
-- **Counts can run high.** Log lines are not merged by message, so one reply stored on several lines is counted several times. The card and dashboard also count placeholder lines that used no tokens; the table above leaves those out.
-- **The rank on the card is decorative.** "Top 1%" means the estimate passed a fixed monthly amount in the code. It is not a comparison with other users.
+- **Cost is an estimate, not a bill.** Tokens are priced with the [official list prices](https://platform.claude.com/docs/en/about-claude/pricing) as checked on 2026-12-25, applied to the whole history. 5-minute and 1-hour cache writes, cache reads, fast mode, US-only inference and Haiku 5.5's long-prompt rate are counted separately. Web search and other non-token charges are not.
+- **New models need a price.** A model missing from the `PRICING` table in the script is counted at $3 input and $15 output per million tokens, and the block above says so.
 - **The won amount uses a fixed rate** of 1,400 per dollar.
 - **One computer only.** Logs from other machines are not included, and logs deleted locally drop out of the next run.
 - Card and dashboard labels are partly in Korean.

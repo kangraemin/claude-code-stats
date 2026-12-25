@@ -10,20 +10,53 @@ update_stats.py — Claude Code 사용량 통계 + SVG 카드 자동 생성 (dar
   5. README.md 마커 사이 자동 갱신
 """
 import json
+import re
 import sys
 from pathlib import Path
 from datetime import datetime, timedelta, date
 from collections import defaultdict
 import statistics
 
+# USD per 1M tokens: (input, output, 5m cache write, 1h cache write, cache read)
+# https://platform.claude.com/docs/en/about-claude/pricing — 2026-12-25 확인
 PRICING = {
-    "claude-opus-4-7": (15.0, 75.0), "claude-opus-4-6": (15.0, 75.0),
-    "claude-opus-4-5": (15.0, 75.0), "claude-opus-4": (15.0, 75.0),
-    "claude-sonnet-4-6": (3.0, 15.0), "claude-sonnet-4-5": (3.0, 15.0),
-    "claude-sonnet-4": (3.0, 15.0), "claude-haiku-4-5": (1.0, 5.0),
-    "claude-haiku-4": (1.0, 5.0), "claude-3-5-sonnet": (3.0, 15.0),
-    "claude-3-5-haiku": (0.8, 4.0), "claude-3-opus": (15.0, 75.0),
+    # 가격표에서 빠진 옛 모델 (마지막으로 알려진 단가)
+    "claude-3-5-sonnet": (3, 15, 3.75, 6, 0.30),
+    "claude-3-5-haiku": (0.8, 4, 1, 1.6, 0.08),
+    "claude-3-opus": (15, 75, 18.75, 30, 1.5),
+    "claude-fable-5-2": (8, 40, 10, 16, 0.2),
+    "claude-mythos-5-2": (8, 40, 10, 16, 0.2),
+    "claude-fable-5-1": (10, 50, 12.5, 20, 0.25),
+    "claude-mythos-5-1": (10, 50, 12.5, 20, 0.25),
+    "claude-fable-5": (10, 50, 12.5, 20, 1),
+    "claude-mythos-5": (10, 50, 12.5, 20, 1),
+    "claude-opus-5-6": (4, 20, 5, 8, 0.2),
+    "claude-opus-5-5": (4, 20, 5, 8, 0.2),
+    "claude-opus-5": (5, 25, 6.25, 10, 0.5),
+    "claude-opus-4-8": (5, 25, 6.25, 10, 0.5),
+    "claude-opus-4-7": (5, 25, 6.25, 10, 0.5),
+    "claude-opus-4-6": (5, 25, 6.25, 10, 0.5),
+    "claude-opus-4-5": (5, 25, 6.25, 10, 0.5),
+    "claude-opus-4-1": (15, 75, 18.75, 30, 1.5),
+    "claude-opus-4": (15, 75, 18.75, 30, 1.5),
+    "claude-sonnet-5-6": (2, 10, 2.5, 4, 0.1),
+    "claude-sonnet-5-5": (2, 10, 2.5, 4, 0.1),
+    "claude-sonnet-5": (2, 10, 2.5, 4, 0.2),
+    "claude-sonnet-4-6": (3, 15, 3.75, 6, 0.3),
+    "claude-sonnet-4-5": (3, 15, 3.75, 6, 0.3),
+    "claude-sonnet-4": (3, 15, 3.75, 6, 0.3),
+    "claude-haiku-5-5": (0.1, 0.5, 0.125, 0.2, 0.01),
+    "claude-haiku-4-5": (1, 5, 1.25, 2, 0.1),
 }
+# Haiku 5.5 는 프롬프트(입력 + 캐시 읽기/쓰기)가 10만 토큰을 넘으면 비싼 단가
+HAIKU_55_LONG = (0.50, 2.50, 0.625, 1.0, 0.05)
+# fast mode 입력 단가 (출력·캐시도 같은 배수로 오른다)
+FAST_INPUT = {
+    "claude-fable-5-2": 16, "claude-mythos-5-2": 16,
+    "claude-opus-5-6": 8, "claude-opus-5-5": 8, "claude-opus-5": 10,
+}
+# 가격표에 없는 모델에 쓰는 기본 단가
+DEFAULT_PRICE = (3, 15, 3.75, 6, 0.30)
 
 # 테마 색 (GitHub 스타일)
 THEMES = {
@@ -46,18 +79,47 @@ THEMES = {
 }
 
 
-def get_pricing(model: str):
-    if not model: return (3.0, 15.0)
-    m = model.lower()
-    for k, v in PRICING.items():
-        if k in m: return v
-    return (3.0, 15.0)
+def normalize_model(model: str) -> str:
+    """claude-sonnet-4-6-20250514, claude-opus-5-5[1m] → 가격표의 키"""
+    return re.sub(r"(-\d{8})?(\[1m\])?$", "", model or "")
+
+
+def calc_cost(model: str, usage: dict) -> float:
+    name = normalize_model(model)
+    price = PRICING.get(name)
+    price = price or DEFAULT_PRICE
+
+    input_tokens = usage.get("input_tokens", 0)
+    output_tokens = usage.get("output_tokens", 0)
+    cache_read = usage.get("cache_read_input_tokens", 0)
+    cache_creation = usage.get("cache_creation_input_tokens", 0)
+    write_1h = (usage.get("cache_creation") or {}).get("ephemeral_1h_input_tokens", 0)
+    write_5m = max(cache_creation - write_1h, 0)
+
+    if name == "claude-haiku-5-5" and input_tokens + cache_read + cache_creation > 100_000:
+        price = HAIKU_55_LONG
+    multiplier = 1.0
+    if usage.get("speed") == "fast" and name in FAST_INPUT:
+        multiplier *= FAST_INPUT[name] / price[0]
+    if usage.get("inference_geo") == "us":
+        multiplier *= 1.1
+
+    p_in, p_out, p_5m, p_1h, p_read = price
+    return multiplier * (
+        input_tokens * p_in
+        + output_tokens * p_out
+        + write_5m * p_5m
+        + write_1h * p_1h
+        + cache_read * p_read
+    ) / 1_000_000
 
 
 def parse_all_logs():
     base = Path.home() / ".claude" / "projects"
     daily = defaultdict(lambda: {"cost": 0.0, "msgs": 0, "input": 0, "cache_c": 0, "cache_r": 0, "output": 0})
     by_model = defaultdict(lambda: {"cost": 0.0, "msgs": 0, "tokens": 0})
+
+    seen = set()  # 응답 하나가 여러 줄(그리고 이어받은 세션 파일)에 같은 usage 로 저장된다
 
     for proj_dir in base.iterdir():
         if not proj_dir.is_dir(): continue
@@ -74,12 +136,16 @@ def parse_all_logs():
                             ts = obj.get("timestamp", "")[:10]
                             if not ts: continue
                             model = msg.get("model", "unknown")
-                            ip, op = get_pricing(model)
+                            if model == "<synthetic>": continue  # 모델 호출이 아닌 자리표시 줄
+                            msg_id = msg.get("id")
+                            if msg_id:
+                                if msg_id in seen: continue
+                                seen.add(msg_id)
                             inp = usage.get("input_tokens", 0)
                             cc = usage.get("cache_creation_input_tokens", 0)
                             cr = usage.get("cache_read_input_tokens", 0)
                             out = usage.get("output_tokens", 0)
-                            cost = (inp * ip + cc * ip * 1.25 + cr * ip * 0.1 + out * op) / 1_000_000
+                            cost = calc_cost(model, usage)
 
                             daily[ts]["cost"] += cost
                             daily[ts]["msgs"] += 1
@@ -139,15 +205,6 @@ def svg_stats_card(summary, daily, by_model, theme="dark"):
     else:
         pts = ""; area_pts = ""
 
-    # 본전 배수 (Max $200 가정)
-    period_days = max((datetime.strptime(summary["last_day"], "%Y-%m-%d").date() - datetime.strptime(summary["first_day"], "%Y-%m-%d").date()).days, 1)
-    monthly_cost = summary["total_cost"] / max(period_days / 30, 1)
-    rank_label, rank_color = "Heavy User 🔥", t["orange"]
-    if monthly_cost > 5000:
-        rank_label, rank_color = "Top 1% 🚀", t["purple"]
-    elif monthly_cost > 1000:
-        rank_label, rank_color = "Power User ⚡", t["accent"]
-
     avg_tokens = summary["total_tokens"] / summary["total_days"]
 
     svg = f'''<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">
@@ -172,10 +229,6 @@ def svg_stats_card(summary, daily, by_model, theme="dark"):
   <!-- Header -->
   <text x="22" y="34" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="{t['accent']}">🤖 Claude Code Usage</text>
   <text x="22" y="52" font-family="-apple-system,sans-serif" font-size="11" fill="{t['text_muted']}">{summary['first_day']} → {summary['last_day']} · {summary['total_days']} active days</text>
-
-  <!-- Rank 배지 -->
-  <rect x="{w - 132}" y="20" width="110" height="22" rx="11" fill="{rank_color}" fill-opacity="0.15" stroke="{rank_color}" stroke-width="0.8"/>
-  <text x="{w - 77}" y="35" font-family="-apple-system,sans-serif" font-size="11" font-weight="600" fill="{rank_color}" text-anchor="middle">{rank_label}</text>
 
   <!-- Total Cost (메인 강조) -->
   <text x="22" y="86" font-family="-apple-system,sans-serif" font-size="10" fill="{t['text_muted']}" letter-spacing="0.8">TOTAL COST (정가 기준 추정)</text>
@@ -402,7 +455,7 @@ def write_outputs(daily, by_model, summary, base_dir):
 def fallback_share(by_model):
     """가격표(PRICING)에 없어 기본 단가로 계산된 토큰 비율과 모델 이름."""
     used = {m: v["tokens"] for m, v in by_model.items() if v["tokens"] > 0}
-    missing = {m: t for m, t in used.items() if not any(k in m.lower() for k in PRICING)}
+    missing = {m: t for m, t in used.items() if normalize_model(m) not in PRICING}
     total = sum(used.values())
     return (sum(missing.values()) / total if total else 0.0), sorted(missing)
 
@@ -419,7 +472,6 @@ def picture(name, alt, width):
 
 def build_stats_block(summary, by_model):
     if not summary: return "_No data yet_"
-    synthetic = by_model.get("<synthetic>", {}).get("msgs", 0)
     share, missing = fallback_share(by_model)
     pictures = "\n\n".join([
         picture("stats-card", "Card with total estimated cost, tokens and a daily sparkline", 540),
@@ -441,7 +493,7 @@ def build_stats_block(summary, by_model):
 | Period | {summary['first_day']} to {summary['last_day']} |
 | Active days | {summary['total_days']:,} |
 | Tokens, including cache reads | {summary['total_tokens'] / 1e9:,.1f} billion |
-| Log lines with model usage | {summary['total_msgs'] - synthetic:,} |
+| Model responses | {summary['total_msgs']:,} |
 | Estimated cost | ${summary['total_cost']:,.0f} |
 | Busiest day by estimated cost | {summary['heaviest_day']} |
 {note}
