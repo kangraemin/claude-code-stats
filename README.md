@@ -25,14 +25,14 @@ A script that reads the logs Claude Code keeps on your computer and turns them i
 
 | Logged usage | |
 |---|---:|
-| Period | 2026-09-30 to 2026-12-30 |
-| Active days | 84 |
-| Tokens, including cache reads | 37.8 billion |
-| Model responses | 248,387 |
-| Estimated cost | $21,664 |
-| Busiest day by estimated cost | 2026-12-22 |
+| Period | 2026-09-30 to 2026-12-31 |
+| Active days | 85 |
+| Tokens, including cache reads | 37.6 billion |
+| Model responses | 244,976 |
+| Estimated cost | $21,466 |
+| Busiest day by estimated cost | 2026-12-09 |
 
-**Last update**: 2026-12-31 06:03 (local time of the machine that ran it)
+**Last update**: 2027-01-01 06:05 (local time of the machine that ran it)
 
 <!-- CLAUDE_STATS_END -->
 
